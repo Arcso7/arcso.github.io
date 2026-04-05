@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Story — Áron Kőrös</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .story-intro {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .story-aside {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+    }
+    .aside-img {
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .aside-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: sepia(30%) contrast(1.05);
+    }
+    .aside-caption {
+      font-family: var(--ff-label);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      line-height: 1.7;
+    }
+    .story-body p { margin-bottom: 1.4rem; }
+    .story-body p:first-of-type::first-letter {
+      font-family: var(--ff-display);
+      font-size: 4.2rem;
+      font-weight: 700;
+      float: left;
+      line-height: 0.78;
+      margin-right: 0.12em;
+      margin-top: 0.08em;
+      color: var(--gold);
+    }
+    /* Milestone photo panels */
+    .milestone-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin: 4rem 0;
+      border: 1px solid var(--rule);
+    }
+    .milestone-panel.flip .milestone-photo { order: 2; }
+    .milestone-panel.flip .milestone-text { order: 1; }
+    .milestone-photo {
+      height: 320px;
+      overflow: hidden;
+    }
+    .milestone-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: sepia(40%) contrast(1.08) brightness(0.88);
+      transition: filter 0.6s, transform 0.7s;
+    }
+    .milestone-panel:hover .milestone-photo img {
+      filter: sepia(15%) contrast(1.08);
+      transform: scale(1.04);
+    }
+    .milestone-text {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--white);
+    }
+    .milestone-year {
+      font-family: var(--ff-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--gold-faint);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .milestone-panel .label { margin-bottom: 0.6rem; }
+    .milestone-panel h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+    .milestone-panel p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+    @media (max-width: 780px) {
+      .story-intro { grid-template-columns: 1fr; }
+      .story-aside { position: static; }
+      .milestone-panel { grid-template-columns: 1fr; }
+      .milestone-photo { height: 220px; order: 0 !important; }
+      .milestone-text { order: 1 !important; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo">Áron Kőrös</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="story.html" class="active">My Story</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- ── Page Hero ── -->
+  <div class="page-hero">
+    <img
+      src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1400&q=80&auto=format"
+      alt="Open journal and pen on a desk"
+    />
+    <div class="page-hero-text">
+      <p class="label anim-fade-up">Chapter One</p>
+      <h1 class="display-lg anim-fade-up anim-delay-1" style="color:var(--paper);">My Story</h1>
+    </div>
+  </div>
+
+  <!-- ── Narrative intro ── -->
+  <div class="section">
+    <div class="story-intro">
+      <div class="story-body anim-fade-up">
+        <p class="chapter-num" style="margin-bottom:1rem;">I. The Beginning</p>
+        <p>
+          Born in Budapest on the first day of the new millennium, I grew up with a curiosity about how systems work — economic, social, and human. By the time I enrolled at Eötvös Lóránd University in 2020 to study Economics and Management, I had already developed a quiet conviction: that financial literacy is one of the most powerful tools a person can carry.
+        </p>
+        <p>
+          My undergraduate years were formative not only academically but professionally. In September 2022, barely two years into my degree, I stepped into my first corporate role as an Accounts Payable Intern at Roche Kft. — the Hungarian arm of one of the world's largest pharmaceutical companies. Working across international vendor relationships, primarily with Italian partners, I learned quickly that finance is as much about communication and trust as it is about numbers.
+        </p>
+        <div class="pull-quote">
+          <p>"Every reconciliation tells a story. The skill is learning to read it."</p>
+        </div>
+        <p class="chapter-num" style="margin-bottom:1rem; margin-top:2rem;">II. Into the Field</p>
+        <p>
+          After completing my Bachelor's degree in 2024, I moved into a more complex arena: Cushman &amp; Wakefield, the global real estate and facilities management firm. As a Critical Balance Specialist, I was responsible for reconciling debtor and creditor accounts at scale, managing debit and credit balances, and coordinating across departments including Data, Accounts Payable, Accounts Receivable, and Estate Management. The role demanded precision — misreads in critical balances have tangible business consequences.
+        </p>
+        <p>
+          Simultaneously, I enrolled in the Master of Management and Leadership programme at ELTE, committing to developing the strategic and leadership dimensions of my professional identity alongside my technical grounding.
+        </p>
+        <p class="chapter-num" style="margin-bottom:1rem; margin-top:2rem;">III. The Banking Chapter</p>
+        <p>
+          In March 2025, I joined UniCredit Bank Hungary Zrt. as a Credit Risk Management Intern — the role I had long been working toward. Here, I conduct risk assessments by analysing Balance Sheets and P&amp;L Statements, assist in Operational and Management Credit Committee proceedings, and underwrite credit proposals for SME and Private Banking clients. Banking at this level demands a synthesis of everything I had learned: analytical depth, regulatory awareness, cross-functional communication, and sound judgement under uncertainty.
+        </p>
+        <p class="chapter-num" style="margin-bottom:1rem; margin-top:2rem;">IV. A Window to Italy</p>
+        <p>
+          Between September 2025 and February 2026, I will take part in an Erasmus student exchange at the University of Modena and Reggio Emilia in Modena, Italy — a fitting destination given my Italian language skills and the Italian connections I built during my time at Roche. This exchange is not a detour from finance but an enrichment of it: broader European context, new academic perspectives, and the lived experience of navigating a foreign institution in a foreign language.
+        </p>
+        <p>
+          I return to Budapest in 2026 ready for the next chapter — one defined by depth, responsibility, and continued growth in the financial sector.
+        </p>
+      </div>
+
+      <aside class="story-aside anim-fade-up anim-delay-2">
+        <div class="aside-img">
+          <img
+            src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&q=80&auto=format"
+            alt="Financial charts and analysis"
+          />
+        </div>
+        <p class="aside-caption">
+          Financial analysis · Budapest, Hungary<br>
+          2022 — Present
+        </p>
+        <div style="margin-top:2rem;">
+          <p class="label" style="margin-bottom:1rem;">At a Glance</p>
+          <div class="timeline" style="margin-top:1rem;">
+            <div class="timeline-item">
+              <div class="timeline-date">2000</div>
+              <div class="timeline-title" style="font-size:0.92rem;">Born, Budapest</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2020</div>
+              <div class="timeline-title" style="font-size:0.92rem;">BSc Economics, ELTE</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2022</div>
+              <div class="timeline-title" style="font-size:0.92rem;">Roche Kft. · AP Intern</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2024</div>
+              <div class="timeline-title" style="font-size:0.92rem;">Bachelor's Degree</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2024</div>
+              <div class="timeline-title" style="font-size:0.92rem;">Cushman &amp; Wakefield</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2024</div>
+              <div class="timeline-title" style="font-size:0.92rem;">MSc Management, ELTE</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2025</div>
+              <div class="timeline-title" style="font-size:0.92rem;">UniCredit Bank · Credit Risk</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2025–26</div>
+              <div class="timeline-title" style="font-size:0.92rem;">Erasmus · Modena, Italy</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ── Milestone Panels ── -->
+  <div style="max-width:var(--max-w); margin:0 auto; padding:0 clamp(1.5rem,5vw,4rem);">
+    <p class="label anim-fade-up" style="margin-bottom:0.5rem;">Key Milestones</p>
+    <div class="rule anim-grow"></div>
+  </div>
+
+  <!-- Milestone 1: First job -->
+  <div style="max-width:900px; margin:0 auto; padding:0 clamp(1.5rem,3vw,3rem);">
+    <div class="milestone-panel anim-fade-up">
+      <div class="milestone-photo">
+        <img
+          src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80&auto=format"
+          alt="Pharmaceutical laboratory — symbolic of Roche"
+        />
+      </div>
+      <div class="milestone-text">
+        <div class="milestone-year">2022</div>
+        <p class="label">First Role</p>
+        <h3>Entering the World of Finance</h3>
+        <p>
+          Joining Roche Kft. as an Accounts Payable Intern marked the moment theory became practice. Managing Italian vendor communications and cross-departmental collaboration, this was where a career quietly began.
+        </p>
+        <p style="margin-top:0.8rem;">
+          <span class="tag">Roche Kft.</span>
+          <span class="tag">AP Intern</span>
+          <span class="tag">SAP</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Milestone 2: C&W -->
+    <div class="milestone-panel flip anim-fade-up">
+      <div class="milestone-photo">
+        <img
+          src="https://images.unsplash.com/photo-1464082354059-27db6ce50048?w=800&q=80&auto=format"
+          alt="Commercial real estate building — symbolic of Cushman & Wakefield"
+        />
+      </div>
+      <div class="milestone-text">
+        <div class="milestone-year">2024</div>
+        <p class="label">Scaling Up</p>
+        <h3>Global Real Estate Finance</h3>
+        <p>
+          Cushman &amp; Wakefield brought a new level of complexity: critical balance reconciliation at scale, UK-specific Lease Finance tasks, and coordination across five or more departments simultaneously.
+        </p>
+        <p style="margin-top:0.8rem;">
+          <span class="tag">C&amp;W Ltd.</span>
+          <span class="tag">Balance Specialist</span>
+          <span class="tag">SLA/KPI</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Milestone 3: UniCredit -->
+    <div class="milestone-panel anim-fade-up">
+      <div class="milestone-photo">
+        <img
+          src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=800&q=80&auto=format"
+          alt="Banking floor — symbolic of UniCredit"
+        />
+      </div>
+      <div class="milestone-text">
+        <div class="milestone-year">2025</div>
+        <p class="label">Banking</p>
+        <h3>Credit Risk at UniCredit</h3>
+        <p>
+          Risk assessment, credit committees, and underwriting SME proposals — the Banking chapter demands the full synthesis of analytical, regulatory, and communication skills built across every previous role.
+        </p>
+        <p style="margin-top:0.8rem;">
+          <span class="tag">UniCredit</span>
+          <span class="tag">Credit Risk</span>
+          <span class="tag">P&amp;L Analysis</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Milestone 4: Erasmus -->
+    <div class="milestone-panel flip anim-fade-up">
+      <div class="milestone-photo">
+        <img
+          src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=800&q=80&auto=format"
+          alt="Italian architecture — symbolic of Erasmus in Modena"
+        />
+      </div>
+      <div class="milestone-text">
+        <div class="milestone-year">2025–26</div>
+        <p class="label">Erasmus Exchange</p>
+        <h3>Modena, Italy</h3>
+        <p>
+          An Erasmus semester at the University of Modena and Reggio Emilia — combining European academic experience with Italian fluency developed at Roche, adding an international dimension to a finance-focused trajectory.
+        </p>
+        <p style="margin-top:0.8rem;">
+          <span class="tag">UNIMORE</span>
+          <span class="tag">Erasmus+</span>
+          <span class="tag">Italy</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ornament" style="max-width:var(--max-w);margin:3rem auto;padding:0 clamp(1.5rem,5vw,4rem);">
+    <span>✦</span>
+  </div>
+
+  <!-- CTA -->
+  <div class="section" style="text-align:center; padding-top:1rem;">
+    <p class="label" style="margin-bottom:0.5rem;">Continue Reading</p>
+    <div class="rule rule--center"></div>
+    <a href="experience.html" class="hero-cta" style="justify-content:center; margin-top:1rem;">
+      View full experience →
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <span class="footer-name">Áron Kőrös</span>
+    <ul class="footer-links">
+      <li><a href="story.html">Story</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <span class="footer-copy">Budapest · Finance · 2025</span>
+  </footer>
+</div>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('navLinks');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+
+  // Intersection observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.anim-fade-up').forEach(el => {
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

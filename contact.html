@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Áron Kőrös</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-section {
+      padding: 4rem clamp(2rem,5vw,5rem);
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+    /* Contact info */
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.4rem;
+      margin-bottom: 2.2rem;
+    }
+    .contact-icon-box {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+      background: var(--white);
+      color: var(--gold);
+    }
+    .contact-detail-label {
+      font-family: var(--ff-label);
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.25rem;
+    }
+    .contact-detail-value {
+      font-family: var(--ff-body);
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .contact-detail-value a {
+      border-bottom: 1px solid var(--gold-faint);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .contact-detail-value a:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    /* QR Panel */
+    .qr-panel {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .qr-panel .label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .qr-panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .qr-panel p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.8rem;
+      max-width: 30ch;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    #qrcode {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    #qrcode canvas, #qrcode img {
+      border: 8px solid var(--paper);
+      outline: 1px solid var(--rule);
+    }
+    .qr-url-display {
+      font-family: var(--ff-label);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--ink-faint);
+      word-break: break-all;
+      margin-bottom: 1.5rem;
+    }
+    .qr-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--ff-label);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-light);
+      padding: 0.7rem 1.4rem;
+      cursor: pointer;
+      background: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .qr-download-btn:hover {
+      background: var(--gold);
+      color: var(--paper);
+    }
+
+    /* Footer CTA dark strip */
+    .cta-strip {
+      background: var(--ink);
+      padding: 5rem clamp(2rem,5vw,5rem);
+      text-align: center;
+    }
+    .cta-strip .label { color: var(--gold-light); margin-bottom: 0.5rem; display: block; }
+    .cta-strip h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--paper);
+      margin-bottom: 1rem;
+    }
+    .cta-strip p {
+      font-size: 0.94rem;
+      color: #9E8F76;
+      max-width: 48ch;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+    .cta-email-link {
+      display: inline-block;
+      font-family: var(--ff-display);
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--gold-light);
+      border-bottom: 1px solid rgba(200,175,130,0.4);
+      padding-bottom: 4px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .cta-email-link:hover {
+      color: var(--paper);
+      border-color: var(--paper);
+    }
+
+    @media (max-width: 740px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo">Áron Kőrös</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="story.html">My Story</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- ── Page Hero ── -->
+  <div class="page-hero">
+    <img
+      src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1400&q=80&auto=format"
+      alt="Professional handshake and networking"
+    />
+    <div class="page-hero-text">
+      <p class="label anim-fade-up">Final Chapter</p>
+      <h1 class="display-lg anim-fade-up anim-delay-1" style="color:var(--paper);">Let's<br><em>Connect</em></h1>
+    </div>
+  </div>
+
+  <!-- ── Contact Section ── -->
+  <div class="contact-section">
+    <p class="label anim-fade-up" style="margin-bottom:0.4rem;">Get in Touch</p>
+    <div class="rule anim-grow"></div>
+    <p class="lead anim-fade-up anim-delay-1">
+      Open to opportunities in financial analysis, credit risk, and related roles in the banking and finance sector. Based in Budapest; internationally mobile.
+    </p>
+
+    <div class="contact-layout">
+
+      <!-- Left: Contact details -->
+      <div class="anim-fade-up anim-delay-1">
+        <div class="contact-item">
+          <div class="contact-icon-box">✉</div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value">
+              <a href="mailto:karcsibusz@gmail.com">karcsibusz@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon-box">☎</div>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-value">
+              <a href="tel:+36707777777">+36 70 777 7777</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon-box">◎</div>
+          <div>
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-value">Budapest, Hungary (District I)</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon-box">☗</div>
+          <div>
+            <div class="contact-detail-label">Currently</div>
+            <div class="contact-detail-value">
+              Credit Risk Management Intern<br>
+              <span style="font-size:0.85rem;color:var(--ink-muted);">UniCredit Bank Hungary Zrt.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon-box">◈</div>
+          <div>
+            <div class="contact-detail-label">Upcoming</div>
+            <div class="contact-detail-value">
+              Erasmus Exchange · Modena, Italy<br>
+              <span style="font-size:0.85rem;color:var(--ink-muted);">Sept 2025 — Feb 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ornament" style="margin:2.5rem 0 2rem;">
+          <span>◆</span>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.8; max-width:40ch;">
+          Available for roles commencing from mid-2026. Happy to discuss opportunities by email or phone at any time. Response within 24 hours.
+        </p>
+      </div>
+
+      <!-- Right: QR Code -->
+      <div class="anim-fade-up anim-delay-2">
+        <div class="qr-panel">
+          <span class="label">Portfolio QR Code</span>
+          <div class="rule rule--center" style="margin-top:0.8rem;"></div>
+          <h3>Scan to Open<br>This Portfolio</h3>
+          <p>Point your phone's camera at the code below to open this portfolio website directly.</p>
+
+          <div id="qrcode"></div>
+
+          <div class="qr-url-display" id="qrUrlDisplay">
+            Loading URL…
+          </div>
+
+          <button class="qr-download-btn" id="downloadBtn" onclick="downloadQR()">
+            ↓ &nbsp;Download QR Code
+          </button>
+        </div>
+
+        <div style="margin-top:1.5rem; padding:1.5rem; border:1px solid var(--rule); background:var(--paper-dark);">
+          <p class="label" style="margin-bottom:0.6rem;">How to use</p>
+          <p style="font-size:0.82rem; color:var(--ink-muted); line-height:1.7;">
+            Download this QR code and paste it onto your printed CV or LinkedIn profile. HR specialists who scan it will land directly on this portfolio. For best print quality, use the PNG download above and paste at minimum 3 × 3 cm.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── CTA Strip ── -->
+  <div class="cta-strip">
+    <span class="label">Open to Opportunities</span>
+    <h2>Ready for the<br><em>Next Chapter</em></h2>
+    <p>
+      With experience across pharmaceutical finance, global real estate, and European banking, the foundation is built. The next step is a role that rewards precision, growth, and ambition.
+    </p>
+    <a href="mailto:karcsibusz@gmail.com" class="cta-email-link">
+      karcsibusz@gmail.com
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <span class="footer-name">Áron Kőrös</span>
+    <ul class="footer-links">
+      <li><a href="story.html">Story</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <span class="footer-copy">Budapest · Finance · 2025</span>
+  </footer>
+</div>
+
+<!-- QRCode.js from cdnjs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('navLinks');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+
+  // Determine URL
+  const portfolioURL = window.location.href.includes('localhost') || window.location.href.includes('127.0.0.1') || window.location.href.includes('file://')
+    ? 'https://[yourusername].github.io'
+    : window.location.origin + (window.location.pathname.replace('contact.html', '') || '/');
+
+  document.getElementById('qrUrlDisplay').textContent = portfolioURL;
+
+  // Generate QR
+  const qr = new QRCode(document.getElementById('qrcode'), {
+    text: portfolioURL,
+    width: 200,
+    height: 200,
+    colorDark: '#1C1409',
+    colorLight: '#FDFAF4',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  function downloadQR() {
+    const canvas = document.querySelector('#qrcode canvas');
+    if (!canvas) {
+      // Try img fallback
+      const img = document.querySelector('#qrcode img');
+      if (img) {
+        const a = document.createElement('a');
+        a.href = img.src;
+        a.download = 'aron-koros-portfolio-qr.png';
+        a.click();
+      }
+      return;
+    }
+    // Create a padded version for print quality
+    const padded = document.createElement('canvas');
+    const pad = 32;
+    padded.width = canvas.width + pad * 2;
+    padded.height = canvas.height + pad * 2;
+    const ctx = padded.getContext('2d');
+    ctx.fillStyle = '#FDFAF4';
+    ctx.fillRect(0, 0, padded.width, padded.height);
+    ctx.drawImage(canvas, pad, pad);
+    const a = document.createElement('a');
+    a.download = 'aron-koros-portfolio-qr.png';
+    a.href = padded.toDataURL('image/png');
+    a.click();
+  }
+
+  // Fade animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.anim-fade-up').forEach(el => {
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

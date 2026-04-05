@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills — Áron Kőrös</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      padding: 4rem clamp(2rem,5vw,5rem);
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .skills-col h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .skills-col .rule { margin-bottom: 2rem; }
+
+    .skill-group {
+      margin-bottom: 3rem;
+    }
+    .skill-group-title {
+      font-family: var(--ff-label);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Soft skills as cards */
+    .soft-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .soft-card {
+      border: 1px solid var(--rule);
+      padding: 1.2rem;
+      background: var(--white);
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .soft-card:hover {
+      border-color: var(--gold-light);
+      background: var(--paper);
+    }
+    .soft-icon {
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+    .soft-name {
+      font-family: var(--ff-label);
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .soft-desc {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+      line-height: 1.6;
+      margin-top: 0.3rem;
+    }
+
+    /* Interest tags section */
+    .interests-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .interest-tag {
+      font-family: var(--ff-label);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border: 1px solid var(--rule);
+      padding: 0.4rem 1rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .interest-tag:hover {
+      color: var(--gold);
+      border-color: var(--gold-light);
+    }
+
+    /* Language section */
+    .lang-section {
+      background: var(--ink);
+      padding: 4rem clamp(2rem,5vw,5rem);
+    }
+    .lang-section .label { color: var(--gold-light); }
+    .lang-section h2 { color: var(--paper); }
+    .lang-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .lang-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .lang-card-dark {
+      border: 1px solid rgba(200,175,130,0.2);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.25s;
+    }
+    .lang-card-dark:hover {
+      border-color: var(--gold);
+    }
+    .lang-flag {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+    .lang-card-dark .lang-name {
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--paper);
+      margin-bottom: 0.4rem;
+    }
+    .lang-card-dark .lang-level {
+      font-family: var(--ff-label);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+    }
+    .lang-desc {
+      font-size: 0.82rem;
+      color: #9E8F76;
+      line-height: 1.6;
+    }
+    @media (max-width: 720px) {
+      .skills-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .soft-grid { grid-template-columns: 1fr; }
+      .lang-cards { grid-template-columns: 1fr; max-width: 260px; margin-left: auto; margin-right: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo">Áron Kőrös</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="story.html">My Story</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="skills.html" class="active">Skills</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- ── Page Hero ── -->
+  <div class="page-hero">
+    <img
+      src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80&auto=format"
+      alt="Data analysis charts and spreadsheets"
+    />
+    <div class="page-hero-text">
+      <p class="label anim-fade-up">Chapter Three</p>
+      <h1 class="display-lg anim-fade-up anim-delay-1" style="color:var(--paper);">Skills &amp;<br><em>Expertise</em></h1>
+    </div>
+  </div>
+
+  <!-- ── Skills Layout ── -->
+  <div class="skills-layout">
+
+    <!-- Left column: Technical -->
+    <div class="skills-col anim-fade-up">
+      <p class="label" style="margin-bottom:0.4rem;">Technical Proficiency</p>
+      <div class="rule"></div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Software &amp; Systems</div>
+        <ul class="skill-list" id="techSkills">
+          <li class="skill-item" data-level="90">
+            <div class="skill-header">
+              <span class="skill-name">Microsoft Office Suite</span>
+              <span class="skill-level">Advanced</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-target="90"></div></div>
+          </li>
+          <li class="skill-item" data-level="85">
+            <div class="skill-header">
+              <span class="skill-name">Power Query</span>
+              <span class="skill-level">Advanced</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-target="85"></div></div>
+          </li>
+          <li class="skill-item" data-level="80">
+            <div class="skill-header">
+              <span class="skill-name">SAP ERP</span>
+              <span class="skill-level">Proficient</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-target="80"></div></div>
+          </li>
+          <li class="skill-item" data-level="75">
+            <div class="skill-header">
+              <span class="skill-name">Horizon ERP</span>
+              <span class="skill-level">Proficient</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-target="75"></div></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Financial Competencies</div>
+        <ul class="skill-list">
+          <li class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Credit Risk Analysis</span>
+              <span class="skill-level">Practised</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-target="78"></div></div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Balance Sheet / P&amp;L Reading</span>
+              <span class="skill-level">Proficient</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-target="82"></div></div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Account Reconciliation</span>
+              <span class="skill-level">Advanced</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-target="88"></div></div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">SLA / KPI Reporting</span>
+              <span class="skill-level">Proficient</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-target="72"></div></div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Accounts Payable / Receivable</span>
+              <span class="skill-level">Proficient</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-target="80"></div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right column: Soft + Personal -->
+    <div class="skills-col anim-fade-up anim-delay-2">
+      <p class="label" style="margin-bottom:0.4rem;">Professional Qualities</p>
+      <div class="rule"></div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Core Strengths</div>
+        <div class="soft-grid">
+          <div class="soft-card">
+            <div class="soft-icon">◎</div>
+            <div class="soft-name">Analytical Mindset</div>
+            <div class="soft-desc">Structured approach to complex financial data and risk evaluation.</div>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">◈</div>
+            <div class="soft-name">Cross-dept Coordination</div>
+            <div class="soft-desc">Proven ability to align AP, AR, Data, and Estate Management teams.</div>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">◇</div>
+            <div class="soft-name">Continuous Learning</div>
+            <div class="soft-desc">Strong desire for growth — pursuing a Master's while working full-time.</div>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">◉</div>
+            <div class="soft-name">International Communication</div>
+            <div class="soft-desc">Managed Italian vendor relationships; comfortable in multilingual settings.</div>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">▷</div>
+            <div class="soft-name">Precision &amp; Attention to Detail</div>
+            <div class="soft-desc">Critical balance reconciliation demands accuracy with real business consequence.</div>
+          </div>
+          <div class="soft-card">
+            <div class="soft-icon">△</div>
+            <div class="soft-name">Adaptability</div>
+            <div class="soft-desc">Three industries (pharma, real estate, banking) in three years of practice.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group" style="margin-top:2.5rem;">
+        <div class="skill-group-title">Personal Interests</div>
+        <p style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:1rem;">
+          Beyond finance — a well-rounded individual who values physical discipline and the outdoors.
+        </p>
+        <div class="interests-row">
+          <span class="interest-tag">Football</span>
+          <span class="interest-tag">Running</span>
+          <span class="interest-tag">Swimming</span>
+          <span class="interest-tag">Fishing</span>
+          <span class="interest-tag">Travel</span>
+          <span class="interest-tag">Italian Culture</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Language Section ── -->
+  <div class="lang-section">
+    <div class="lang-inner">
+      <p class="label anim-fade-up" style="margin-bottom:0.4rem;">Languages</p>
+      <div class="rule anim-grow" style="background:var(--gold-light);"></div>
+      <h2 class="display-md anim-fade-up anim-delay-1" style="color:var(--paper); margin-bottom:0.5rem;">
+        Communicating Across Borders
+      </h2>
+      <p style="font-size:0.94rem; color:#9E8F76; max-width:52ch;" class="anim-fade-up anim-delay-2">
+        Multilingual fluency has been a genuine professional asset — from Italian vendor relations at Roche to navigating European academic environments.
+      </p>
+      <div class="lang-cards">
+        <div class="lang-card-dark anim-fade-up anim-delay-1">
+          <div class="lang-flag">🇭🇺</div>
+          <div class="lang-name">Hungarian</div>
+          <div class="lang-level">Native</div>
+          <div class="lang-desc">Mother tongue. Full professional and academic fluency.</div>
+        </div>
+        <div class="lang-card-dark anim-fade-up anim-delay-2">
+          <div class="lang-flag">🇬🇧</div>
+          <div class="lang-name">English</div>
+          <div class="lang-level">B2 Certificate</div>
+          <div class="lang-desc">Working language at Cushman &amp; Wakefield (UK operations) and UniCredit.</div>
+        </div>
+        <div class="lang-card-dark anim-fade-up anim-delay-3">
+          <div class="lang-flag">🇮🇹</div>
+          <div class="lang-name">Italian</div>
+          <div class="lang-level">B2 Certificate</div>
+          <div class="lang-desc">Used daily with Italian partners at Roche. Further developed during Erasmus in Modena.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="section" style="text-align:center;">
+    <p class="label" style="margin-bottom:0.5rem;">Next</p>
+    <div class="rule rule--center"></div>
+    <a href="education.html" class="hero-cta" style="justify-content:center; margin-top:1rem;">
+      View education →
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <span class="footer-name">Áron Kőrös</span>
+    <ul class="footer-links">
+      <li><a href="story.html">Story</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <span class="footer-copy">Budapest · Finance · 2025</span>
+  </footer>
+</div>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('navLinks');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+
+  // Animate skill bars when they enter viewport
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fills = entry.target.querySelectorAll('.skill-fill');
+        fills.forEach(fill => {
+          const target = fill.getAttribute('data-target');
+          setTimeout(() => {
+            fill.style.width = target + '%';
+          }, 100);
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.skill-group').forEach(g => barObserver.observe(g));
+
+  // Fade up observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.anim-fade-up').forEach(el => {
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
